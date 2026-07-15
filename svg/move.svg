@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <path d="M108,40 L128,16 L148,40" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M108,216 L128,240 L148,216" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M40,108 L16,128 L40,148" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M216,108 L240,128 L216,148" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-  <line x1="128" y1="60" x2="128" y2="196" stroke="#00E5FF" stroke-width="6"/>
-  <line x1="60" y1="128" x2="196" y2="128" stroke="#00E5FF" stroke-width="6"/>
+  <path d="M108,40 L128,16 L148,40" fill="none" stroke="#000000" stroke-width="18.0" stroke-linejoin="round" stroke-linecap="round" /><path d="M108,40 L128,16 L148,40" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M108,216 L128,240 L148,216" fill="none" stroke="#000000" stroke-width="18.0" stroke-linejoin="round" stroke-linecap="round" /><path d="M108,216 L128,240 L148,216" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M40,108 L16,128 L40,148" fill="none" stroke="#000000" stroke-width="18.0" stroke-linejoin="round" stroke-linecap="round" /><path d="M40,108 L16,128 L40,148" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M216,108 L240,128 L216,148" fill="none" stroke="#000000" stroke-width="18.0" stroke-linejoin="round" stroke-linecap="round" /><path d="M216,108 L240,128 L216,148" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="128" y1="60" x2="128" y2="196" stroke="#000000" stroke-width="14.0" /><line x1="128" y1="60" x2="128" y2="196" stroke="#00E5FF" stroke-width="6" />
+  <line x1="60" y1="128" x2="196" y2="128" stroke="#000000" stroke-width="14.0" /><line x1="60" y1="128" x2="196" y2="128" stroke="#00E5FF" stroke-width="6" />
 </svg>
