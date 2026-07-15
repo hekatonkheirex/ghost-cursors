@@ -1,8 +1,9 @@
 # ghost-section9
 
-A Ghost in the Shell–inspired Linux XCursor theme: thin cyan Section-9-HUD
-reticles on a transparent field, with an animated targeting-lock wait/progress
-spinner.
+A Ghost in the Shell–inspired Linux XCursor theme: ice-cyan Section-9-HUD
+reticles, high-contrast pointers, and an animated targeting-lock wait/progress
+spinner. Every cursor uses a black separation halo so its silhouette remains
+legible on dark, light, and cyan surfaces.
 
 ## Build
 

@@ -11,9 +11,12 @@ transparent field, installable via `~/.icons`.
 - No packaging for AUR/distro repos — local install script only.
 
 ## Palette
-- Stroke: electric cyan `#00E5FF`, 2px at 32px reference size (scales with icon size).
-- Fill: none (transparent), optional 10% cyan glow via a soft outer stroke.
-- No secondary accent color — single-color HUD look throughout.
+- Accent stroke: electric cyan `#00E5FF` on solid pointer bodies.
+- Visibility core: ice cyan `#D9FFFF` for pointer bodies and open reticles.
+- Separation halo: opaque black, at least 0.65px at the smallest 24px render.
+- Reticle-only cursors remain transparent inside. Every cursor uses an ice-cyan
+  core over a black halo; pointer-bearing cursors also use a solid body so the
+  full theme remains visible on dark, light, and cyan UI surfaces.
 
 ## Repo layout
 ```

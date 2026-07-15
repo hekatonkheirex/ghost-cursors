@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <path d="M148,58 L188,38 L168,78" fill="none" stroke="#000000" stroke-width="18.0" stroke-linejoin="round" stroke-linecap="round" /><path d="M148,58 L188,38 L168,78" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
-  <path d="M108,198 L68,218 L88,178" fill="none" stroke="#000000" stroke-width="18.0" stroke-linejoin="round" stroke-linecap="round" /><path d="M108,198 L68,218 L88,178" fill="none" stroke="#00E5FF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
-  <line x1="98" y1="158" x2="158" y2="98" stroke="#000000" stroke-width="14.0" /><line x1="98" y1="158" x2="158" y2="98" stroke="#00E5FF" stroke-width="6" />
+  <path d="M148,58 L188,38 L168,78" fill="none" stroke="#000000" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" /><path d="M148,58 L188,38 L168,78" fill="none" stroke="#D9FFFF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M108,198 L68,218 L88,178" fill="none" stroke="#000000" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" /><path d="M108,198 L68,218 L88,178" fill="none" stroke="#D9FFFF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <line x1="98" y1="158" x2="158" y2="98" stroke="#000000" stroke-width="24" /><line x1="98" y1="158" x2="158" y2="98" stroke="#D9FFFF" stroke-width="10" />
 </svg>
