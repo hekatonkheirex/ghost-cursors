@@ -1,0 +1,35 @@
+{
+  "designs": {
+    "arrow":       { "svg": "arrow.svg", "hot": [20, 20] },
+    "text":        { "svg": "text.svg", "hot": [128, 128] },
+    "wait":        { "svg_frames": ["wait_0.svg", "wait_1.svg", "wait_2.svg", "wait_3.svg"], "hot": [128, 128], "delay_ms": 120 },
+    "progress":    { "svg_frames": ["progress_0.svg", "progress_1.svg", "progress_2.svg", "progress_3.svg"], "hot": [20, 20], "delay_ms": 120 },
+    "crosshair":   { "svg": "crosshair.svg", "hot": [128, 128] },
+    "grab":        { "svg": "grab.svg", "hot": [128, 128] },
+    "grabbing":    { "svg": "grabbing.svg", "hot": [128, 128] },
+    "not-allowed": { "svg": "not-allowed.svg", "hot": [128, 128] },
+    "help":        { "svg": "help.svg", "hot": [20, 20] },
+    "move":        { "svg": "move.svg", "hot": [128, 128] },
+    "resize-n":    { "svg": "resize-n.svg", "hot": [128, 128] },
+    "resize-e":    { "derive_from": "resize-n", "rotate": 90, "hot": [128, 128] },
+    "resize-ne":   { "svg": "resize-ne.svg", "hot": [128, 128] },
+    "resize-nw":   { "derive_from": "resize-ne", "rotate": 90, "hot": [128, 128] }
+  },
+  "aliases": {
+    "default": "arrow", "left_ptr": "arrow", "right_ptr": "arrow", "top_left_arrow": "arrow",
+    "arrow": "arrow",
+    "text": "text", "xterm": "text", "ibeam": "text",
+    "wait": "wait", "watch": "wait",
+    "progress": "progress", "left_ptr_watch": "progress",
+    "crosshair": "crosshair", "cross": "crosshair",
+    "grab": "grab", "openhand": "grab", "hand1": "grab", "hand2": "grab", "pointing_hand": "grab", "pointer": "grab",
+    "grabbing": "grabbing", "closedhand": "grabbing", "dnd-none": "grabbing",
+    "not-allowed": "not-allowed", "no-drop": "not-allowed", "crossed_circle": "not-allowed", "forbidden": "not-allowed",
+    "help": "help", "question_arrow": "help", "whats_this": "help",
+    "move": "move", "fleur": "move", "size_all": "move",
+    "n-resize": "resize-n", "s-resize": "resize-n", "sb_v_double_arrow": "resize-n", "size_ver": "resize-n", "v_double_arrow": "resize-n",
+    "e-resize": "resize-e", "w-resize": "resize-e", "sb_h_double_arrow": "resize-e", "size_hor": "resize-e", "h_double_arrow": "resize-e",
+    "ne-resize": "resize-ne", "sw-resize": "resize-ne", "size_bdiag": "resize-ne", "fd_double_arrow": "resize-ne",
+    "nw-resize": "resize-nw", "se-resize": "resize-nw", "size_fdiag": "resize-nw", "bd_double_arrow": "resize-nw"
+  }
+}
