@@ -13,7 +13,8 @@ transparent field, installable via `~/.icons`.
 ## Palette
 - Accent stroke: electric cyan `#00E5FF` on solid pointer bodies.
 - Visibility core: ice cyan `#D9FFFF` for pointer bodies and open reticles.
-- Separation halo: opaque black, at least 0.65px at the smallest 24px render.
+- Open-line core: ice white, 18 SVG units, or 1.69px at the smallest 24px render.
+- Open-line separation halo: opaque black, 40 SVG units, or 3.75px total at 24px.
 - Reticle-only cursors remain transparent inside. Every cursor uses an ice-cyan
   core over a black halo; pointer-bearing cursors also use a solid body so the
   full theme remains visible on dark, light, and cyan UI surfaces.

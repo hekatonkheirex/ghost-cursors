@@ -7,6 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POINTER_SVGS = {"arrow.svg", "help.svg", *(f"progress_{i}.svg" for i in range(4))}
+LINE_HALO_WIDTH = 40
+LINE_CORE_WIDTH = 18
 
 
 def pointer_layers(path: Path):
@@ -21,6 +23,16 @@ def main() -> int:
     for path in files:
         name = path.name
         root = ET.parse(path).getroot()
+        styles = "\n".join(node.text or "" for node in root if node.tag.endswith("style"))
+        has_open_lines = any(
+            node.get("fill") == "none" and node.get("stroke") in {"#000000", "#D9FFFF"}
+            for node in root.iter()
+        )
+        if has_open_lines:
+            if f'[fill="none"][stroke="#000000"] {{ stroke-width: {LINE_HALO_WIDTH}; }}' not in styles:
+                errors.append(f"{name}: line halo must render at {LINE_HALO_WIDTH} SVG units")
+            if f'[stroke="#D9FFFF"] {{ stroke-width: {LINE_CORE_WIDTH}; }}' not in styles:
+                errors.append(f"{name}: line core must render at {LINE_CORE_WIDTH} SVG units")
         for node in root.iter():
             stroke = node.get("stroke")
             width = float(node.get("stroke-width", 0))
@@ -47,7 +59,8 @@ def main() -> int:
         print("\n".join(f"FAIL: {error}" for error in errors), file=sys.stderr)
         return 1
     print(
-        f"OK: {len(files)} SVGs enforce the high-visibility core/halo contract; "
+        f"OK: {len(files)} SVGs enforce the high-visibility core/halo contract "
+        f"({LINE_CORE_WIDTH / 256 * 24:.2f}px core at 24px); "
         f"{len(POINTER_SVGS)} pointer-bearing SVGs also have solid bodies."
     )
     return 0

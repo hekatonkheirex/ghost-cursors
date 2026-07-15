@@ -10,6 +10,7 @@ BUILD_DIR = ROOT / "build"
 CELL = 96
 COLS = 5
 FONT_MARGIN = 4
+BACKGROUNDS = ((5, 8, 10), (245, 248, 250), (0, 229, 255))
 
 
 def collect_preview_frames(aliases):
@@ -35,8 +36,15 @@ def main():
     for i, (name, png) in enumerate(frames):
         col, row = i % COLS, i // COLS
         x, y = col * CELL, row * CELL
+        band_width = CELL // len(BACKGROUNDS)
+        for band, color in enumerate(BACKGROUNDS):
+            left = x + band * band_width
+            right = x + CELL if band == len(BACKGROUNDS) - 1 else left + band_width
+            draw.rectangle((left, y, right - 1, y + 63), fill=color)
         with Image.open(png).convert("RGBA") as im:
-            sheet.paste(im, (x + (CELL - im.width) // 2, y + FONT_MARGIN), im)
+            for band in range(len(BACKGROUNDS)):
+                cursor_x = x + band * band_width + (band_width - im.width) // 2
+                sheet.paste(im, (cursor_x, y + 16), im)
         draw.text((x + 4, y + CELL - 16), name, fill="white")
     out = ROOT / "preview.png"
     sheet.save(out)

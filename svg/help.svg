@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <style>
+    [fill="none"][stroke="#000000"] { stroke-width: 40; }
+    [stroke="#D9FFFF"] { stroke-width: 18; }
+  </style>
   <path d="M20,20 L20,190 L64,150 L96,222 L124,210 L94,138 L150,132 Z" fill="#000000" stroke="#000000" stroke-width="28" stroke-linejoin="round" stroke-linecap="round" />
   <path d="M20,20 L20,190 L64,150 L96,222 L124,210 L94,138 L150,132 Z" fill="#D9FFFF" stroke="#00E5FF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" />
   <path d="M168,20 L216,20 L216,68" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" /><path d="M168,20 L216,20 L216,68" fill="none" stroke="#D9FFFF" stroke-width="8" stroke-linecap="round" />
