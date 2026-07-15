@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -12,8 +13,6 @@ FONT_MARGIN = 4
 
 
 def collect_preview_frames():
-    import json
-
     aliases = json.loads((ROOT / "aliases.json").read_text())
     frames = []
     for name, spec in aliases["designs"].items():
@@ -26,7 +25,11 @@ def collect_preview_frames():
 
 
 def main():
+    aliases = json.loads((ROOT / "aliases.json").read_text())
     frames = collect_preview_frames()
+    assert len(frames) == len(aliases["designs"]), (
+        f"expected {len(aliases['designs'])} designs, found {len(frames)} PNGs"
+    )
     rows = (len(frames) + COLS - 1) // COLS
     sheet = Image.new("RGB", (COLS * CELL, rows * CELL), "black")
     draw = ImageDraw.Draw(sheet)
