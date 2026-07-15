@@ -18,6 +18,8 @@ def collect_preview_frames():
     frames = []
     for name, spec in aliases["designs"].items():
         png = BUILD_DIR / f"{name}_32.png"
+        if not png.exists() and spec.get("svg_frames"):
+            png = BUILD_DIR / f"{name}_0_32.png"
         if png.exists():
             frames.append((name, png))
     return sorted(frames)
