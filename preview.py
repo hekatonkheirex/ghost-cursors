@@ -12,8 +12,7 @@ COLS = 5
 FONT_MARGIN = 4
 
 
-def collect_preview_frames():
-    aliases = json.loads((ROOT / "aliases.json").read_text())
+def collect_preview_frames(aliases):
     frames = []
     for name, spec in aliases["designs"].items():
         png = BUILD_DIR / f"{name}_32.png"
@@ -26,7 +25,7 @@ def collect_preview_frames():
 
 def main():
     aliases = json.loads((ROOT / "aliases.json").read_text())
-    frames = collect_preview_frames()
+    frames = collect_preview_frames(aliases)
     assert len(frames) == len(aliases["designs"]), (
         f"expected {len(aliases['designs'])} designs, found {len(frames)} PNGs"
     )

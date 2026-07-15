@@ -12,6 +12,7 @@ ROOT = Path(__file__).parent
 SVG_DIR = ROOT / "svg"
 BUILD_DIR = ROOT / "build"
 CURSORS_DIR = ROOT / "cursors"
+THEME_CURSORS_DIR = CURSORS_DIR / "cursors"
 SIZES = [24, 32, 48, 64]
 THEME_NAME = "ghost-section9"
 CANVAS = 256  # SVG viewBox is 0 0 256 256; "hot" values in aliases.json are in this space.
@@ -98,16 +99,18 @@ def build_design(name, spec):
 
 
 def compile_cursor(name, config_path):
-    CURSORS_DIR.mkdir(parents=True, exist_ok=True)
+    THEME_CURSORS_DIR.mkdir(parents=True, exist_ok=True)
     subprocess.run(
-        ["xcursorgen", config_path.name, str((CURSORS_DIR / name).resolve())],
+        ["xcursorgen", config_path.name, str((THEME_CURSORS_DIR / name).resolve())],
         check=True,
         cwd=BUILD_DIR,
     )
 
 
 def write_index_theme():
-    (CURSORS_DIR / "index.theme").write_text(f"[Icon Theme]\nName={THEME_NAME}\n")
+    (CURSORS_DIR / "index.theme").write_text(
+        f"[Icon Theme]\nName={THEME_NAME}\nInherits=Adwaita\n"
+    )
 
 
 def main():
@@ -119,7 +122,7 @@ def main():
     BUILD_DIR.mkdir(exist_ok=True)
     if CURSORS_DIR.exists():
         shutil.rmtree(CURSORS_DIR)
-    CURSORS_DIR.mkdir()
+    THEME_CURSORS_DIR.mkdir(parents=True)
 
     # Non-derived designs first so derived ones can rotate their rendered PNGs.
     order = [n for n, s in designs.items() if not s.get("derive_from")]
@@ -130,7 +133,7 @@ def main():
         compile_cursor(name, config_path)
 
     for alias, target in aliases.items():
-        link_path = CURSORS_DIR / alias
+        link_path = THEME_CURSORS_DIR / alias
         if link_path.exists() or link_path.is_symlink():
             continue
         link_path.symlink_to(target)
@@ -138,10 +141,10 @@ def main():
     write_index_theme()
 
     expected = set(aliases.keys()) | set(designs.keys())
-    actual = {p.name for p in CURSORS_DIR.iterdir() if p.name != "index.theme"}
+    actual = {p.name for p in THEME_CURSORS_DIR.iterdir()}
     missing = expected - actual
     assert not missing, f"Missing cursor outputs: {missing}"
-    print(f"Built {len(actual)} cursor names ({len(designs)} unique designs) in {CURSORS_DIR}")
+    print(f"Built {len(actual)} cursor names ({len(designs)} unique designs) in {THEME_CURSORS_DIR}")
 
 
 if __name__ == "__main__":

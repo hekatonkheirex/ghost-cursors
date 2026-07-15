@@ -13,6 +13,12 @@ fi
 mkdir -p "$DEST_ROOT"
 rm -rf "$DEST"
 cp -r "$SCRIPT_DIR/cursors" "$DEST"
+
+if [ ! -f "$DEST/cursors/left_ptr" ] || [ ! -f "$DEST/index.theme" ]; then
+    echo "error: installed layout is wrong — expected $DEST/cursors/left_ptr and $DEST/index.theme" >&2
+    exit 1
+fi
+
 echo "Installed ghost-section9 to $DEST"
 echo "Activate with: gsettings set org.gnome.desktop.interface cursor-theme ghost-section9"
 echo "(or your DE/WM's equivalent cursor-theme setting)"

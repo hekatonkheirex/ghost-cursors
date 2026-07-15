@@ -30,6 +30,8 @@
     "n-resize": "resize-n", "s-resize": "resize-n", "sb_v_double_arrow": "resize-n", "size_ver": "resize-n", "v_double_arrow": "resize-n",
     "e-resize": "resize-e", "w-resize": "resize-e", "sb_h_double_arrow": "resize-e", "size_hor": "resize-e", "h_double_arrow": "resize-e",
     "ne-resize": "resize-ne", "sw-resize": "resize-ne", "size_bdiag": "resize-ne", "fd_double_arrow": "resize-ne",
-    "nw-resize": "resize-nw", "se-resize": "resize-nw", "size_fdiag": "resize-nw", "bd_double_arrow": "resize-nw"
+    "nw-resize": "resize-nw", "se-resize": "resize-nw", "size_fdiag": "resize-nw", "bd_double_arrow": "resize-nw",
+    "ns-resize": "resize-n", "ew-resize": "resize-e", "nwse-resize": "resize-nw", "nesw-resize": "resize-ne",
+    "all-scroll": "move", "col-resize": "resize-e", "row-resize": "resize-n"
   }
 }
